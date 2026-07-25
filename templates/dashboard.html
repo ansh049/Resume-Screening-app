@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Dashboard</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Total Resumes Processed</h6>
+                <p class="display-6">{{ total }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Average Score</h6>
+                <p class="display-6">{{ avg_score }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Categories Seen</h6>
+                <p class="display-6">{{ category_counts|length }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if category_counts %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Category Breakdown</h5>
+        {% for cat, count in category_counts.items() %}
+        <div class="d-flex justify-content-between">
+            <span>{{ cat }}</span><span>{{ count }}</span>
+        </div>
+        <div class="progress mb-2" style="height: 8px;">
+            <div class="progress-bar" style="width: {{ (count / total * 100) if total else 0 }}%;"></div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">Recent Uploads</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>File</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Category</th>
+                        <th>Score</th>
+                        <th>Uploaded</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in history %}
+                    <tr>
+                        <td>{{ h.filename }}</td>
+                        <td>{{ h.name or '—' }}</td>
+                        <td>{{ h.email or '—' }}</td>
+                        <td><span class="badge bg-secondary">{{ h.category }}</span></td>
+                        <td>{{ h.score }}/100</td>
+                        <td>{{ h.uploaded_at.split('T')[0] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center text-muted">No resumes processed yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Upload Resume{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-3">Upload a Resume</h3>
+                <p class="text-muted">Supported formats: PDF, DOCX, TXT (max 5 MB)</p>
+
+                {% if not model_available %}
+                <div class="alert alert-info">
+                    Category classifier not loaded yet — extraction, skills and scoring will still work.
+                    Add <code>tfidf.pkl</code>, <code>resume_classifier.pkl</code> and
+                    <code>label_encoder.pkl</code> to the <code>models/</code> folder to enable
+                    category prediction.
+                </div>
+                {% endif %}
+
+                <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Resume file</label>
+                        <input class="form-control" type="file" name="resume" id="resume"
+                               accept=".pdf,.docx,.doc,.txt" required>
+                        <div class="form-text" id="fileName"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Job description (optional — for match scoring)</label>
+                        <textarea class="form-control" name="job_description" rows="5"
+                                  placeholder="Paste a job description to see how well this resume matches..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Analyze Resume</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

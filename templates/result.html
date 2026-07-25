@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}Resume Analysis Result{% endblock %}
+{% block content %}
+<h3 class="mb-4">Analysis for: {{ filename }}</h3>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Contact &amp; Basic Info</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Name:</strong> {{ parsed.name or 'Not found' }}</li>
+                    <li class="list-group-item"><strong>Email:</strong> {{ parsed.email or 'Not found' }}</li>
+                    <li class="list-group-item"><strong>Phone:</strong> {{ parsed.phone or 'Not found' }}</li>
+                    <li class="list-group-item">
+                        <strong>LinkedIn:</strong>
+                        {% if parsed.linkedin %}<a href="{{ parsed.linkedin }}" target="_blank" rel="noopener">{{ parsed.linkedin }}</a>{% else %}Not found{% endif %}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>GitHub:</strong>
+                        {% if parsed.github %}<a href="{{ parsed.github }}" target="_blank" rel="noopener">{{ parsed.github }}</a>{% else %}Not found{% endif %}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Experience:</strong>
+                        {% if parsed.experience_years %}{{ parsed.experience_years }} years{% else %}Not detected{% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Predicted Category</h5>
+                <p class="display-6">{{ category.category }}</p>
+                {% if category.confidence %}
+                <p class="text-muted">Confidence: {{ category.confidence }}%</p>
+                {% endif %}
+                {% if category.note %}
+                <p class="text-warning small">{{ category.note }}</p>
+                {% endif %}
+
+                <hr>
+                <h5 class="card-title">Resume Score</h5>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="display-6">{{ score.total_score }}/100</div>
+                    <div class="progress flex-grow-1" style="height: 12px;">
+                        <div class="progress-bar" role="progressbar" style="width: {{ score.total_score }}%;"></div>
+                    </div>
+                </div>
+                <ul class="small mt-2 mb-0">
+                    {% for key, val in score.breakdown.items() %}
+                    <li>{{ key.replace('_', ' ')|title }}: {{ val }} pts</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Skills Found ({{ skills|length }})</h5>
+                {% if skills_grouped %}
+                    {% for category_name, skill_list in skills_grouped.items() %}
+                    <p class="mb-1 fw-semibold">{{ category_name }}</p>
+                    <p class="mb-3">
+                        {% for s in skill_list %}
+                        <span class="badge bg-primary me-1 mb-1">{{ s }}</span>
+                        {% endfor %}
+                    </p>
+                    {% endfor %}
+                {% else %}
+                <p class="text-muted">No known skills detected. Consider expanding datasets/skills.csv.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if parsed.education %}
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Education</h5>
+                <ul class="mb-0">
+                    {% for edu in parsed.education %}
+                    <li>{{ edu }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if score.suggestions %}
+    <div class="col-12">
+        <div class="card shadow-sm border-warning">
+            <div class="card-body">
+                <h5 class="card-title">Suggestions to Improve</h5>
+                <ul class="mb-0">
+                    {% for s in score.suggestions %}
+                    <li>{{ s }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if jd_result %}
+    <div class="col-12">
+        <div class="card shadow-sm border-success">
+            <div class="card-body">
+                <h5 class="card-title">Job Description Match</h5>
+                <p class="display-6">{{ jd_result.similarity_score }}%</p>
+                <p><strong>Matched skills:</strong>
+                    {% for s in jd_result.matched_skills %}<span class="badge bg-success me-1">{{ s }}</span>{% else %}None{% endfor %}
+                </p>
+                <p class="mb-0"><strong>Missing skills:</strong>
+                    {% for s in jd_result.missing_skills %}<span class="badge bg-danger me-1">{{ s }}</span>{% else %}None{% endfor %}
+                </p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mt-4">Analyze Another Resume</a>
+{% endblock %}

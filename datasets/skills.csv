@@ -1,0 +1,171 @@
+skill,category
+Python,Information Technology
+Java,Information Technology
+C++,Information Technology
+C#,Information Technology
+JavaScript,Information Technology
+TypeScript,Information Technology
+SQL,Information Technology
+HTML,Information Technology
+CSS,Information Technology
+React,Information Technology
+Angular,Information Technology
+Vue.js,Information Technology
+Node.js,Information Technology
+Django,Information Technology
+Flask,Information Technology
+Machine Learning,Information Technology
+Deep Learning,Information Technology
+Data Analysis,Information Technology
+Data Science,Information Technology
+TensorFlow,Information Technology
+PyTorch,Information Technology
+Scikit-learn,Information Technology
+AWS,Information Technology
+Azure,Information Technology
+Google Cloud Platform,Information Technology
+Docker,Information Technology
+Kubernetes,Information Technology
+Git,Information Technology
+Linux,Information Technology
+REST API,Information Technology
+MongoDB,Information Technology
+MySQL,Information Technology
+PostgreSQL,Information Technology
+Power BI,Information Technology
+Tableau,Information Technology
+Natural Language Processing,Information Technology
+Computer Vision,Information Technology
+Networking,Information Technology
+Cybersecurity,Information Technology
+DevOps,Information Technology
+CI/CD,Information Technology
+Agile,Information Technology
+Scrum,Information Technology
+Excel,Business
+Project Management,Business
+Leadership,Business
+Team Management,Business
+Strategic Planning,Business
+Business Development,Business
+Sales,Business
+Marketing,Business
+Digital Marketing,Business
+SEO,Business
+Negotiation,Business
+Budgeting,Finance
+Financial Analysis,Finance
+Financial Modeling,Finance
+Accounting,Finance
+Bookkeeping,Finance
+Forecasting,Finance
+Auditing,Finance
+Taxation,Finance
+Risk Management,Finance
+Banking Operations,Finance
+Investment Analysis,Finance
+Client Relationship Management,Business
+CRM,Business
+Recruitment,Human Resources
+Onboarding,Human Resources
+Employee Relations,Human Resources
+Payroll,Human Resources
+Performance Management,Human Resources
+Talent Acquisition,Human Resources
+HRIS,Human Resources
+Compensation and Benefits,Human Resources
+Photoshop,Design
+Illustrator,Design
+UI/UX Design,Design
+Figma,Design
+InDesign,Design
+Graphic Design,Design
+Adobe Creative Suite,Design
+Typography,Design
+Branding,Design
+Patient Care,Healthcare
+Clinical Research,Healthcare
+Nursing,Healthcare
+Medical Coding,Healthcare
+HIPAA Compliance,Healthcare
+Electronic Health Records,Healthcare
+Phlebotomy,Healthcare
+Pharmacology,Healthcare
+Legal Research,Legal
+Contract Law,Legal
+Litigation,Legal
+Compliance,Legal
+Legal Writing,Legal
+Case Management,Legal
+Curriculum Development,Education
+Classroom Management,Education
+Lesson Planning,Education
+Student Assessment,Education
+Special Education,Education
+Tutoring,Education
+Menu Planning,Culinary
+Food Safety,Culinary
+Inventory Management,Culinary
+Catering,Culinary
+Food Preparation,Culinary
+Baking,Culinary
+Kitchen Management,Culinary
+AutoCAD,Engineering
+SolidWorks,Engineering
+Six Sigma,Engineering
+Quality Control,Engineering
+Manufacturing,Engineering
+Mechanical Design,Engineering
+Electrical Engineering,Engineering
+Civil Engineering,Engineering
+Structural Analysis,Engineering
+Construction Management,Construction
+Blueprint Reading,Construction
+Scheduling,Construction
+Site Safety,Construction
+Vehicle Maintenance,Automobile
+Engine Repair,Automobile
+Automotive Diagnostics,Automobile
+Fleet Management,Automobile
+Crop Management,Agriculture
+Irrigation,Agriculture
+Livestock Management,Agriculture
+Soil Analysis,Agriculture
+Farm Equipment Operation,Agriculture
+Public Speaking,Public Relations
+Media Relations,Public Relations
+Press Releases,Public Relations
+Crisis Communication,Public Relations
+Social Media Management,Digital Media
+Content Creation,Digital Media
+Video Editing,Digital Media
+Copywriting,Digital Media
+Photography,Arts
+Painting,Arts
+Sculpting,Arts
+Illustration,Arts
+Flight Operations,Aviation
+Air Traffic Control,Aviation
+Aircraft Maintenance,Aviation
+Aviation Safety,Aviation
+Personal Training,Fitness
+Nutrition Planning,Fitness
+Group Fitness Instruction,Fitness
+Exercise Programming,Fitness
+Customer Service,Business Process Outsourcing
+Call Center Operations,Business Process Outsourcing
+Technical Support,Business Process Outsourcing
+Data Entry,Business Process Outsourcing
+Consulting,Consulting
+Stakeholder Management,Consulting
+Process Improvement,Consulting
+Communication,Soft Skills
+Problem Solving,Soft Skills
+Critical Thinking,Soft Skills
+Time Management,Soft Skills
+Teamwork,Soft Skills
+Adaptability,Soft Skills
+Attention to Detail,Soft Skills
+Creativity,Soft Skills
+Conflict Resolution,Soft Skills
+Decision Making,Soft Skills
