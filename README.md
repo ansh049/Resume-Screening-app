@@ -1,4 +1,4 @@
-# Resume Parser (Flask)
+# Resume-Screening-app (Resume Parser - Flask)
 
 Upload a resume (PDF/DOCX/TXT) and extract name, email, phone, LinkedIn/GitHub,
 education, years of experience, and matched skills. Optionally paste a job
